@@ -1,0 +1,39 @@
+[package]
+name = "tidetty"
+version = "0.1.9-alpha.1"
+edition = "2024"
+publish = false
+description = "Tabbed SSH workspace for macOS"
+
+[dependencies]
+gpui = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit", "runtime_shaders"] }
+alacritty_terminal = { version = "=0.26.0", default-features = false }
+russh = { version = "=0.67.1", default-features = false, features = ["ring", "key-rsa", "key-encryption", "key-ecdsa", "cipher-aes-gcm", "cipher-aes-ctr", "kex-ecdh"] }
+tokio = { version = "1", features = ["rt","net","time","macros","sync","io-util","fs"] }
+zeroize = "1.9"
+ring = "=0.17.14"
+rustix = { version = "1.1", features = ["fs", "process"] }
+unicode-segmentation = "1.12"
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+tempfile = "3"
+
+# File promises let Finder supply a destination before SFTP reads any data.
+[target.'cfg(target_os = "macos")'.dependencies]
+raw-window-handle = "0.6"
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSDictionary", "NSError", "NSGeometry", "NSString", "NSURL"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "NSDraggingItem", "NSEvent", "NSFilePromiseProvider", "NSImage", "NSPasteboard",
+    "NSView", "NSWindow", "NSWorkspace", "block2", "objc2-uniform-type-identifiers"
+] }
+objc2-uniform-type-identifiers = { version = "0.3.2", default-features = false, features = ["UTCoreTypes", "UTType"] }
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+
+[features]
+ui-tests = ["gpui/test-support"]
